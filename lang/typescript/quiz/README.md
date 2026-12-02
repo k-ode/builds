@@ -20,6 +20,4 @@ Progress is specific to the browser and origin. Moving to a different hosting do
 
 ## Hosting
 
-Serve this directory as static files. All asset references are relative, so it can be mounted under `/lang/typescript/quiz/` or another path. The parent repository deploys its files under `/builds/`, making the eventual path `/builds/lang/typescript/quiz/`.
-
-The import commit skips CI to defer deployment. A future normal push to `main` or manual deployment workflow can publish these files and add the quiz to the generated project directory.
+Play [Type Daily on ode.kim](https://ode.kim/builds/lang/typescript/quiz/). The repository's Cloudflare deployment workflow publishes the static files and generates the project directory on pushes to `main`.
