@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One small TypeScript puzzle each day. Learn TypeScript features by editing and checking real types.">
+  <meta name="theme-color" content="#171620">
+  <title>Type Daily</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/typescript.js"></script>
+  <script defer src="vendor/standard-library.js"></script>
+  <script defer src="puzzles.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">TS</span> Type Daily</div>
+      <time id="date"></time>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div class="intro-meta"><span id="day"></span><span id="availability" hidden>Next puzzle unlocks tomorrow</span></div>
+      <h1 id="title"></h1>
+      <div class="topic" id="topic"></div>
+    </div>
+
+    <div class="workspace">
+      <section class="challenge" aria-labelledby="puzzle-heading">
+        <div class="challenge-main">
+          <h2 id="puzzle-heading">The puzzle</h2>
+          <p id="prompt"></p>
+          <h3>What should pass</h3>
+          <ul id="examples" class="examples"></ul>
+        </div>
+        <details class="hint" id="hint-details">
+          <summary>Show a hint</summary>
+          <p id="hint"></p>
+        </details>
+      </section>
+
+      <section class="workbench" aria-label="TypeScript workbench">
+        <div class="editor-card">
+          <div class="editor-bar">
+            <div class="file"><span aria-hidden="true">TS</span> puzzle.ts</div>
+            <button type="button" class="quiet" id="reset" disabled>Reset</button>
+          </div>
+          <div class="editor-body">
+            <pre class="line-numbers" id="line-numbers" aria-hidden="true"></pre>
+            <div class="code-area">
+              <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+              <textarea id="editor" aria-label="TypeScript code editor" aria-describedby="keyboard" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+            </div>
+          </div>
+          <div class="editor-footer">
+            <span id="keyboard"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to check</span>
+            <button class="check" id="check" type="button">Check answer</button>
+          </div>
+        </div>
+
+        <section class="results" aria-labelledby="results-heading">
+          <h2 id="results-heading">Results</h2>
+          <p id="status" role="status">Check your answer to see which types pass.</p>
+          <ul id="checks" hidden></ul>
+          <details id="solution-details" class="solution" hidden>
+            <summary>Show a sample solution</summary>
+            <pre id="solution"></pre>
+          </details>
+        </section>
+      </section>
+    </div>
+    <footer>Drafts and solved puzzles are saved in this browser.</footer>
+  </main>
+</body>
+</html>

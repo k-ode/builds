@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  --bg: #171620;
+  --panel: #211f2d;
+  --editor: #1b1925;
+  --line: #383447;
+  --text: #f5f1fb;
+  --muted: #bcb5cd;
+  --accent: #e4f49b;
+  --purple: #c4adf4;
+  --error: #ffb3b6;
+  --mono: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+button, textarea { font: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+p { line-height: 1.65; }
+code, kbd, pre, textarea { font-family: var(--mono); }
+.wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.topbar { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 720; font-size: 1.12rem; letter-spacing: -.02em; }
+.brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: var(--bg); background: var(--accent); font: 800 .9rem var(--mono); }
+time { color: var(--muted); font: .875rem var(--mono); text-align: right; }
+
+.intro { padding: 53px 0 35px; }
+.intro-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; color: var(--accent); font: .875rem var(--mono); }
+#availability { color: var(--muted); }
+h1 { margin: 12px 0 17px; max-width: 18ch; font-size: clamp(2.45rem, 5.4vw, 4.65rem); line-height: 1; letter-spacing: -.065em; font-weight: 770; }
+.topic { display: inline-block; border: 1px solid #514464; border-radius: 999px; padding: 5px 11px; color: var(--purple); font: .875rem var(--mono); }
+
+.workspace { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr); align-items: start; gap: 22px; }
+.challenge, .editor-card, .results { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; min-width: 0; }
+.challenge-main { padding: 24px; }
+h2 { margin: 0; font-size: 1.03rem; letter-spacing: -.01em; }
+#prompt { margin: 12px 0 25px; color: var(--muted); }
+.challenge h3 { margin: 0 0 10px; font-size: .875rem; }
+.examples { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
+.examples li { padding: 9px 10px; background: var(--editor); border: 1px solid var(--line); border-radius: 7px; font-size: .875rem; overflow-wrap: anywhere; }
+.examples code { color: var(--purple); }
+.hint { border-top: 1px solid var(--line); padding: 15px 24px; }
+summary { color: var(--accent); font-size: .9rem; font-weight: 650; }
+.hint p { margin: 10px 0 0; color: var(--muted); }
+
+.workbench { display: grid; gap: 14px; }
+.editor-bar, .editor-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 53px; padding: 9px 16px; }
+.editor-bar { border-bottom: 1px solid var(--line); }
+.file { color: var(--text); font: .875rem var(--mono); }
+.file span { color: var(--purple); margin-right: 5px; }
+.quiet { padding: 4px 7px; border: 0; border-radius: 5px; color: var(--muted); background: transparent; font-size: .875rem; }
+.quiet:hover:enabled { background: var(--line); color: var(--text); }
+.editor-body { display: flex; height: 246px; background: var(--editor); }
+.editor-body:focus-within { box-shadow: inset 0 0 0 1px #78659b; }
+.line-numbers, .highlight, #editor { margin: 0; border: 0; font: .95rem / 1.65 var(--mono); letter-spacing: 0; tab-size: 2; white-space: pre; }
+.line-numbers { flex: 0 0 42px; padding: 16px 9px 16px 0; text-align: right; color: #a39ab6; overflow: hidden; user-select: none; }
+.code-area { position: relative; flex: 1; min-width: 0; }
+.highlight, #editor { position: absolute; inset: 0; width: 100%; height: 100%; padding: 16px 14px 16px 7px; }
+.highlight { overflow: hidden; pointer-events: none; }
+#editor { resize: none; color: transparent; caret-color: var(--text); background: transparent; overflow: auto; outline: none; }
+#editor::selection { background: #b79de44a; color: transparent; }
+.syntax-keyword { color: #d3afff; }
+.syntax-string { color: #e4f49b; }
+.syntax-comment { color: #a39ab6; }
+.syntax-number { color: #ffb9a4; }
+.editor-footer { border-top: 1px solid var(--line); }
+#keyboard { color: var(--muted); font-size: .82rem; }
+kbd { font-size: inherit; }
+.check { border: 1px solid transparent; border-radius: 8px; background: var(--accent); color: #202515; padding: 10px 15px; min-height: 42px; font-size: .9rem; font-weight: 750; }
+.check:hover:enabled { background: #f0ffb4; }
+
+.results { padding: 17px 19px; overflow-wrap: anywhere; }
+.results p { font-size: .9rem; color: var(--muted); margin: 5px 0 0; }
+.results p[data-state="pass"] { color: var(--accent); }
+.results p[data-state="fail"] { color: var(--error); }
+#checks { list-style: none; margin: 9px 0 0; padding: 0; font: .85rem / 1.6 var(--mono); }
+#checks li { margin: 5px 0; white-space: pre-wrap; }
+#checks li[data-state="pass"] { color: var(--accent); }
+#checks li[data-state="fail"] { color: var(--error); }
+.solution { margin-top: 13px; }
+.solution pre { font-size: .85rem; overflow-x: auto; padding: 11px; margin-bottom: 0; border-radius: 7px; background: var(--editor); }
+footer { padding: 20px 0 27px; color: var(--muted); font-size: .875rem; }
+
+@media (max-width: 790px) {
+  .wrap { width: calc(100% - 36px); }
+  .intro { padding: 36px 0 27px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .editor-body { height: 235px; }
+}
+
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 24px); }
+  .topbar { min-height: 64px; }
+  .challenge-main { padding: 18px; }
+  .hint { padding-inline: 18px; }
+  .editor-footer { flex-wrap: wrap; }
+  .line-numbers { flex-basis: 32px; }
+}
+
+@media (forced-colors: active) {
+  .highlight { visibility: hidden; }
+  #editor { color: CanvasText; caret-color: CanvasText; }
+  #editor::selection { color: HighlightText; background: Highlight; }
+}
