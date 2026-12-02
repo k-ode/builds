@@ -23,7 +23,7 @@
       return { errors: ['Keep the starter declarations above the type alias as written.'] };
     }
 
-    const definitions = '\n\nexport {};\n' +
+    const definitions = '\n\nexport {};\n' + (puzzle.setup ?? '') + '\n' +
       'type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;\n' +
       'type Expect<T extends true> = T;\n';
     const testStart = (source + definitions).split('\n').length - 1;
@@ -117,7 +117,7 @@
   }
 
   function saveProgress(changes) {
-    progress = { ...readProgress(puzzleNumber), ...changes };
+    progress = { ...readProgress(puzzleNumber), edition: puzzle.edition, ...changes };
     try {
       localStorage.setItem(storageKey(puzzleNumber), JSON.stringify(progress));
       sessionProgress.delete(puzzleNumber);
@@ -210,7 +210,10 @@
     }
 
     puzzleNumber = number;
-    puzzle = globalThis.typeDailyPuzzle(puzzleNumber);
+    // Keep an existing attempt paired with the original prompt and checks.
+    const edition = saved.edition ?? (saved.draft != null || saved.attempted || saved.solved ? 'legacy' : 'studio');
+    puzzle = globalThis.typeDailyPuzzle(puzzleNumber, edition);
+    puzzle.edition = edition;
     byId('title').textContent = puzzle.title;
     byId('topic').textContent = puzzle.topic;
     byId('prompt').textContent = puzzle.prompt;

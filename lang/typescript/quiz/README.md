@@ -8,7 +8,8 @@ Open `index.html` in a browser. The app is static and needs no build step, packa
 
 ## Files
 
-- `puzzles.js` defines the challenges, starter code, hints, sample solutions, and type checks.
+- `studio.js` defines a repeating rotation of 14 authored challenges across Quick, Core, and Stretch difficulty. Each includes starter code, a hint, a sample solution, and compiler checks.
+- `puzzles.js` retains the earlier challenges so existing attempts can be finished with their original checks.
 - `app.js` implements the editor, compiler integration, and progression.
 - `styles.css` and `index.html` provide the interface.
 - `vendor/` contains TypeScript 5.9.3, bundled standard library declarations, and third-party license notices.
